@@ -11,12 +11,12 @@ from numpy.testing import assert_allclose
 
 from panel_methods import linear_vortex, naca4, source_cylinder, source_panel, source_vortex
 
-ROOT = Path(__file__).resolve().parents[1]
+MATLAB = Path(__file__).resolve().parents[2] / "matlab"
 OCTAVE = shutil.which("octave-cli")
 
 
 def reference(script, answers, columns):
-    source = ROOT / script
+    source = MATLAB / script
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "result.csv"
         output = path.as_posix().replace("'", "''")
