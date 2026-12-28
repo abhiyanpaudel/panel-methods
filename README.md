@@ -1,6 +1,11 @@
 # Panel Methods
 
-Potential flow around cylinders, airfoils and swept wings.
+This repository contains implementations of the source panel, vortex panel, combined source–vortex and vortex lattice methods, along with a NACA 4-digit airfoil generator. The mathematical formulations are included alongside the implementations. These codes are intended for educational purposes.
+
+- [MATLAB](matlab/) — Original implementations.
+- [Python](python/) — Python implementations and tests.
+- [Notes](notes/) — Mathematical formulations and derivations.
+- [Notebooks](notebooks/) — Interactive numerical examples.
 
 | Method | Notes | MATLAB | Python |
 |---|---|---|---|
