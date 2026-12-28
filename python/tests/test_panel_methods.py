@@ -1,5 +1,3 @@
-"""Run with python -m unittest discover -s tests after installing the package."""
-
 import unittest
 
 import numpy as np
@@ -14,7 +12,7 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(foil.coordinates.shape, (61, 2))
         assert_allclose(foil.nodes[[0, 30, -1]], [[1, 0], [0, 0], [1, 0]], atol=1e-15)
         assert_allclose(foil.nodes, foil.coordinates[::-1])
-        # Station 16 in the 60-panel MATLAB generator, counting from 1.
+        # MATLAB xa(16), ya(16)
         assert_allclose(foil.coordinates[15], [0.500990978982294, 0.070039712389011],
                         atol=1e-14, rtol=0)
         x, y = foil.nodes.T
@@ -67,8 +65,7 @@ class FlowTests(unittest.TestCase):
             source_panel(naca4("2412"))
 
     def test_2212_matlab_reference(self):
-        # Unit chord, 200 panels, 3 degrees. Values from the repository scripts
-        # executed with GNU Octave. The mixed code uses the signed angle.
+        # MATLAB results from Octave, alpha = 3 deg
         foil = naca4("2212", panels=200)
         for solve, cl, cp in (
             (linear_vortex, 0.58678232, [0.62112782, 0.01485746, 0.76301194, 0.61953240]),
@@ -97,19 +94,18 @@ class FlowTests(unittest.TestCase):
             self.assertAlmostEqual(scaled.cl, unit.cl, places=10)
 
     def test_mixed_influence_on_both_sides(self):
-        # Independent Cartesian quadrature, as in check_panel_influences.m.
+        # check_panel_influences.m
         foil = naca4("2212", panels=200)
         result = source_vortex(foil, 3)
         edges = np.diff(foil.nodes, axis=0)
         lengths = np.linalg.norm(edges, axis=1)
         z, w = np.polynomial.legendre.leggauss(32)
-        for i, j in [(73, 72), (60, 61)]:  # zero-based indices
+        for i, j in [(73, 72), (60, 61)]:
             r = result.midpoints[i] - (foil.nodes[j] + (z[:, None]+1)/2 * edges[j])
             grad = r / np.sum(r*r, axis=1)[:, None]
             tx, ty = edges[i] / lengths[i]
             I = lengths[j]/2 * (w @ grad) @ [-ty, tx]
             self.assertAlmostEqual(result.matrix[i, j], I, places=11)
-            # J enters the matrix only through the sum in its last column.
             others = np.arange(len(edges)) != i
             positions = foil.nodes[:-1][others, None] + (z[None, :, None]+1)/2 * edges[others, None]
             offsets = result.midpoints[i] - positions

@@ -1,5 +1,3 @@
-"""Optional, point-by-point comparison with the unmodified MATLAB scripts."""
-
 from pathlib import Path
 import shutil
 import subprocess

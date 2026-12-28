@@ -1,5 +1,3 @@
-"""Matplotlib views for the airfoil generator and lifting methods."""
-
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -21,7 +19,6 @@ def _axes(ax):
 
 
 def plot_geometry(foil: Airfoil):
-    """Draw dimensional coordinates with equal axis scales."""
     fig, ax = plt.subplots(figsize=(9, 3), layout="constrained")
     _axes(ax)
     x, y = foil.coordinates.T
@@ -36,7 +33,6 @@ def plot_geometry(foil: Airfoil):
 
 
 def plot_comparison(foil: Airfoil, linear: Solution, mixed: Solution):
-    """Pressure curves and their pointwise difference on the same panel mesh."""
     mid = (foil.nodes[1:] + foil.nodes[:-1]) / 2
     if (linear.method != "linear" or mixed.method != "mixed"
             or linear.alpha_deg != mixed.alpha_deg

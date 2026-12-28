@@ -1,5 +1,3 @@
-"""Run with python -m panel_methods --help."""
-
 import argparse
 from pathlib import Path
 
