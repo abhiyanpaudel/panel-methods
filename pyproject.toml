@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panel-methods"
+version = "0.1.0"
+description = "NACA four-digit geometry and two-dimensional potential flow"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+notebook = ["matplotlib>=3.6", "jupyterlab>=4", "ipywidgets>=8"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
