@@ -65,13 +65,21 @@ for i = 1:n
     for j = 1:n
         if i~=j
 
-            A=-(xmid(i)-xa(j))*cos(phi(j))-(ymid(i)-ya(j))*sin(phi(j));
-            B = (xmid(i)-xa(j))^2+(ymid(i)-ya(j))^2;
-            C = sin(phi(i)-phi(j));
-            D = (ymid(i)-ya(j))*cos(phi(i))-(xmid(i)-xa(j))*sin(phi(i));
-            E = sqrt(B-A^2);
-            I(i,j) = C/2*log((Sj(j)^2+2*A*Sj(j)+B)/B)+(D-A*C)/E*(atan2(Sj(j)+A,E)-atan2(A,E));
-            J(i,j) = (D-A*C)/(2*E)*log((Sj(j)^2+2*A*Sj(j)+B)/B)-C*(atan2(Sj(j)+A,E)-atan2(A,E));
+            dx = xmid(i) - xa(j);
+            dy = ymid(i) - ya(j);
+            A = -dx*cos(phi(j)) - dy*sin(phi(j));
+            B = dx^2 + dy^2;
+            C = sin(phi(i) - phi(j));
+            cosDelta = cos(phi(i) - phi(j));
+
+            % E = sqrt(B-A^2) loses the side of panel j in Eq. (2.18).
+            % Use the signed height and the angle from the start to end ray.
+            h = dy*cos(phi(j)) - dx*sin(phi(j));
+            H = atan2(Sj(j)*h, B + A*Sj(j));
+            L = log(hypot(xmid(i)-xa(j+1), ymid(i)-ya(j+1))/sqrt(B));
+
+            I(i,j) = C*L + cosDelta*H;
+            J(i,j) = C*H - cosDelta*L;
         else
             I(i,j) = pi;
             J(i,j) = 0;
