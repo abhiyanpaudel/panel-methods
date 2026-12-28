@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 from numpy.testing import assert_allclose
 
+from vortex_lattice_method import swept_wing
 from panel_methods import linear_vortex, naca4, source_cylinder, source_panel, source_vortex
 
 MATLAB = Path(__file__).resolve().parents[2] / "matlab"
@@ -64,3 +65,13 @@ class OctaveTests(unittest.TestCase):
                         "", source_cylinder(), 1e-10)
         self.check_flow("source_panel_method/source_panel_method_symmetric_airfoil.m",
                         "0012\n1\n", source_panel(naca4("0012", 250)), 1e-7)
+
+    def test_swept_wing(self):
+        for N, M, angle, U in [(4, 1, 2, 13), (12, 10, 2, 20), (10, 3, -5.5, 18)]:
+            name = "vlm_only_spanwise" if M == 1 else "vlm_chordwise_spanwise"
+            inputs = f"{angle}\n{U}\n{N}\n" + (f"{M}\n" if M > 1 else "")
+            ref = reference(f"vortex_lattice_method/{name}.m", inputs, "cl;g;w(:)")
+            wing = swept_wing(angle, N, M, U=U)
+            self.assertAlmostEqual(wing.cl, ref[0], places=12)
+            assert_allclose(wing.g, ref[1:1+M*N], rtol=0, atol=1e-12)
+            assert_allclose(wing.w.ravel(order="F"), ref[1+M*N:], rtol=0, atol=1e-11)

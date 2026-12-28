@@ -13,7 +13,7 @@ This repository contains implementations of the source panel, vortex panel, comb
 | Source panels | [PDF](notes/source_panel_method.pdf) | [Cylinder](matlab/source_panel_method/source_panel_method_cylinder.m) · [Symmetric airfoil](matlab/source_panel_method/source_panel_method_symmetric_airfoil.m) | [`source_cylinder`](python/panel_methods/solvers.py#L90) · [`source_panel`](python/panel_methods/solvers.py#L84) |
 | Linear vortex panels | [PDF](notes/vortex_panel_method.pdf) | [Airfoil](matlab/vortex_panel_method/vortex_panel.m) | [`linear_vortex`](python/panel_methods/solvers.py#L104) |
 | Source + vortex panels | [PDF](notes/source_vortex_combination.pdf) | [Airfoil](matlab/source_vortex_combination/source_vortex_combination.m) | [`source_vortex`](python/panel_methods/solvers.py#L100) |
-| Vortex lattice | [PDF](notes/vortex_lattice_method.pdf) | [Swept wing](matlab/vortex_lattice_method/) | — |
+| Vortex lattice | [PDF](notes/vortex_lattice_method.pdf) | [Swept wing](matlab/vortex_lattice_method/) | [`swept_wing`](python/vortex_lattice_method/vlm.py) |
 
 The [source + vortex code](matlab/source_vortex_combination/source_vortex_combination.m#L75-L79) uses signed height in place of $\sqrt{B-A^2}$ in Eq. (2.18).
 Use unit chord when comparing lift with the MATLAB linear vortex script.
@@ -26,5 +26,7 @@ The [NACA 2212 notebook](notebooks/airfoil.ipynb) compares pressure and lift at 
 python -m pip install -e ".[notebook]"
 jupyter lab notebooks/airfoil.ipynb
 ```
+
+`python -m vortex_lattice_method` runs Figures 9 and 10 at 2°. Induced drag is a [Trefftz-plane estimate](https://mediatum.ub.tum.de/doc/1297578/1297578.pdf#page=50) added in Python.
 
 Run the tests with `python -m unittest discover -s python/tests`.
