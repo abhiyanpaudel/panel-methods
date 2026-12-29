@@ -1,6 +1,6 @@
 # Panel Methods
 
-This repository contains implementations of the source panel, vortex panel, combined source–vortex and vortex lattice methods, along with a NACA 4-digit airfoil generator. The mathematical formulations are included alongside the implementations. These codes are intended for educational purposes.
+This repository contains implementations of the source panel, vortex panel, combined source–vortex and vortex lattice methods, along with a NACA 4-digit airfoil generator. The mathematical formulations are included alongside the implementations.
 
 - [MATLAB](matlab/) — Original implementations.
 - [Python](python/) — Python implementations and tests.
@@ -30,3 +30,7 @@ jupyter lab notebooks/airfoil.ipynb
 `python -m vortex_lattice_method` runs Figures 9 and 10 at 2°. Induced drag is a [Trefftz-plane estimate](https://mediatum.ub.tum.de/doc/1297578/1297578.pdf#page=50) added in Python.
 
 Run the tests with `python -m unittest discover -s python/tests`.
+
+## Use and attribution
+
+These examples are intended for education and numerical experimentation. The [MIT License](LICENSE) covers the original code, including notebook code cells. Original notebook text and illustrations by Abhiyan Paudel are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The legacy PDFs in [notes](notes/) are excluded from both licenses. Third-party material retains its original terms.
