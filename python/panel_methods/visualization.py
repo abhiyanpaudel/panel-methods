@@ -67,3 +67,44 @@ def plot_comparison(foil: Airfoil, linear: Solution, mixed: Solution):
     diff.set(xlabel=r"Chord position  $x/c$", ylabel=r"$\Delta C_p$")
     diff.legend(loc="upper right", bbox_to_anchor=(1, 1.29), frameon=False, ncols=2, fontsize=9)
     return fig
+
+
+def plot_multi_element(contours, sol, i, j):
+    """Probe i and inducing panel j use zero-based indices."""
+    from matplotlib.colors import SymLogNorm
+
+    fig = plt.figure(figsize=(12, 5.4), layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=[1, 1.45], width_ratios=[1.65, 1])
+    shape = fig.add_subplot(grid[0, 0])
+    cp = fig.add_subplot(grid[1, 0], sharex=shape)
+    matrix = fig.add_subplot(grid[:, 1])
+    edges = np.cumsum([0]+[len(p)-1 for p in contours])
+    nodes = edges + np.arange(len(edges))
+    names = ["Slat", "Main", "Flap"] if len(contours) == 3 else range(1, len(contours)+1)
+    for label, pts, a, b in zip(names, contours, edges, edges[1:]):
+        shape.plot(*pts.T, color=INK, lw=1)
+        cp.plot(sol.midpoints[a:b, 0], sol.cp[a:b], label=label)
+    shape.scatter(*sol.midpoints[j], label=f"Panel {j+1}", color=AMBER, s=34, zorder=3)
+    shape.scatter(*sol.midpoints[i], label=f"Probe {i+1}", color=BLUE, marker="x", s=45, zorder=4)
+    shape.set_aspect("equal", adjustable="datalim")
+    shape.set(ylabel="$y/c$")
+    shape.set_title(rf"$\alpha={sol.alpha_deg:g}^\circ$    $C_l={sol.cl:.4f}$", loc="left")
+    shape.legend(loc="lower left", frameon=False, ncols=2, fontsize=9)
+    cp.set(xlabel="$x/c$", ylabel="$C_p$")
+    cp.invert_yaxis()
+    cp.legend(frameon=False, ncols=len(contours))
+    _axes(shape)
+    _axes(cp)
+
+    norm = SymLogNorm(linthresh=0.001, vmin=-1, vmax=1)
+    image = matrix.imshow(sol.matrix[:edges[-1]], cmap="RdBu_r", norm=norm, interpolation="nearest")
+    for row, col in zip(edges[1:-1], nodes[1:-1]):
+        matrix.axhline(row-0.5, lw=0.8, color=INK)
+        matrix.axvline(col-0.5, lw=0.8, color=INK)
+    matrix.axhline(i, color=BLUE, lw=1)
+    matrix.axvline(sol.starts[j]+0.5, color=AMBER, lw=1)
+    matrix.set_xticks((nodes[:-1]+nodes[1:]-1)/2, names)
+    matrix.set_yticks((edges[:-1]+edges[1:]-1)/2, names)
+    matrix.set(title="Normal influence", xlabel="Vortex nodes", ylabel="Control points")
+    fig.colorbar(image, ax=matrix, orientation="horizontal", shrink=0.9, extend="both", label="$A_n$")
+    return fig

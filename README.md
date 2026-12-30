@@ -10,9 +10,10 @@ This repository contains implementations of the source panel, vortex panel, comb
 | Method | Notes | MATLAB | Python |
 |---|---|---|---|
 | NACA 4-digit airfoil | — | [Generator](matlab/naca_4_digit_airfoil_generator.m) | [`naca4`](python/panel_methods/geometry.py#L36) |
-| Source panels | [PDF](notes/source_panel_method.pdf) | [Cylinder](matlab/source_panel_method/source_panel_method_cylinder.m) · [Symmetric airfoil](matlab/source_panel_method/source_panel_method_symmetric_airfoil.m) | [`source_cylinder`](python/panel_methods/solvers.py#L90) · [`source_panel`](python/panel_methods/solvers.py#L84) |
-| Linear vortex panels | [PDF](notes/vortex_panel_method.pdf) | [Airfoil](matlab/vortex_panel_method/vortex_panel.m) | [`linear_vortex`](python/panel_methods/solvers.py#L104) |
-| Source + vortex panels | [PDF](notes/source_vortex_combination.pdf) | [Airfoil](matlab/source_vortex_combination/source_vortex_combination.m) | [`source_vortex`](python/panel_methods/solvers.py#L100) |
+| Source panels | [PDF](notes/source_panel_method.pdf) | [Cylinder](matlab/source_panel_method/source_panel_method_cylinder.m) · [Symmetric airfoil](matlab/source_panel_method/source_panel_method_symmetric_airfoil.m) | [`source_cylinder`](python/panel_methods/solvers.py#L95) · [`source_panel`](python/panel_methods/solvers.py#L89) |
+| Linear vortex panels | [PDF](notes/vortex_panel_method.pdf) | [Airfoil](matlab/vortex_panel_method/vortex_panel.m) | [`linear_vortex`](python/panel_methods/solvers.py#L109) |
+| Multi-element airfoils | [Notes](notes/multi_element.md) · [Coordinates](coordinates/) | [Slat, main and flap](matlab/vortex_panel_method/airfoil_elements.m) | [`multi_element`](python/panel_methods/solvers.py#L152) · [Example](python/examples/multi_element.py) |
+| Source + vortex panels | [PDF](notes/source_vortex_combination.pdf) | [Airfoil](matlab/source_vortex_combination/source_vortex_combination.m) | [`source_vortex`](python/panel_methods/solvers.py#L105) |
 | Vortex lattice | [PDF](notes/vortex_lattice_method.pdf) | [Swept wing](matlab/vortex_lattice_method/) | [`swept_wing`](python/vortex_lattice_method/vlm.py) |
 
 The [source + vortex code](matlab/source_vortex_combination/source_vortex_combination.m#L75-L79) uses signed height in place of $\sqrt{B-A^2}$ in Eq. (2.18).
