@@ -84,7 +84,15 @@ $$
 | Clark Y at 6° | 0.28036 | 1.65030 | 0.20592 | 2.13658 |
 | 30P-30N at 21.34° | 1.03026 | 3.84108 | 0.46925 | 5.34060 |
 
-For Clark Y, removing the flap and resolving gives $C_l=1.15877$. Of the increase when the 20° flap is added, 78.94% appears on the main element and slat together. The result depends on the geometry and baseline.
+## Why does the main element carry more lift?
+
+Deflecting the flap down increases the effective camber of the assembly. The flap circulation induces upwash at the main trailing edge. To keep the flow leaving that edge smoothly, the main element takes on more circulation. Compare the upper and lower surface pressures on the same main contour before and after the change.
+
+At $6^\circ$ on the Clark Y assembly, remove the flap and solve again. The total falls to $C_l=1.15877$. Of the increase when the $20^\circ$ flap is added, 78.94% appears on the main element and slat together. A flap at zero deflection still induces velocity. Starting with that flap installed gives a different baseline and a different share.
+
+## Where does the model stop?
+
+In real flow the main-element wake can recover pressure above the flap, and a new boundary layer starts on the flap. As deflection increases, the flow may separate under the adverse pressure gradient. The panel method resolves the mutual induction and pressure loading but has no boundary-layer model. Use tunnel data to study maximum lift and stall.
 
 For 30P-30N, NASA Langley measured a total of 4.2780 at 21.34° and 4.1695 at 23.28°. The model gives 5.3406 and 5.5483. This steady, incompressible, inviscid calculation cannot predict viscous separation or stall. The original 22-inch tunnel model had a thinner slat trailing edge. The comparison is qualitative. Pressure peaks near sharp corners are sensitive to panel spacing.
 
@@ -105,5 +113,7 @@ The command line and MATLAB use one-based numbers. Python arrays start at zero. 
 ## References
 
 - A. Paudel, [Vortex Panel Method](vortex_panel_method.pdf), Eqs. (6), (8) and (9), and the [original MATLAB implementation](../matlab/vortex_panel_method/vortex_panel.m).
+- R. C. Potter and C. P. van Dam, [NASA CR-199610, §2, p. 5](https://ntrs.nasa.gov/api/citations/19960003144/downloads/19960003144.pdf#page=12), multi-element airfoil aerodynamics.
+- [An Experimental Investigation of the Confluent Boundary Layer on a High-Lift System](https://ntrs.nasa.gov/api/citations/19980002796/downloads/19980002796.pdf#page=7), introduction, circulation effect.
 - [McDonnell Douglas geometry and test installation](https://ntrs.nasa.gov/api/citations/20020012701/downloads/20020012701.pdf#page=4), NASA Langley.
 - S. M. Klausmeyer and J. C. Lin, [NASA TM-112858](https://ntrs.nasa.gov/api/citations/19970027380/downloads/19970027380.pdf#page=20), Table 3, configuration A. The corrected angles correspond to the Mach 0.20, Reynolds number 9 million runs. Total lift values come from `clalpha_exp.dat` in the [HLPW-4 auxiliary case](https://aiaa-hlpw.org/HLPW/index-workshop4.html).
